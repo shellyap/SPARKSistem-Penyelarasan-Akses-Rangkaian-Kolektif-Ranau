@@ -16,6 +16,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <script>
+        // URL GOOGLE APPS SCRIPT ANDA YANG TERKINI
+        const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxeV4tHvUUfDi9o9DE9oaDvkIAYtK5EkHKlZmPctH89ChOV7_B0hXXGwqoKNj193X9s/exec";
+
         tailwind.config = {
             theme: {
                 extend: {
@@ -154,13 +157,12 @@
                     <button onclick="switchTab('opr-archive'); toggleMobileNav()" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-archive me-2 text-emerald-400"></i>Arkib Laporan OPR</button>
 
                     <p class="px-3 py-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-amber-400">7. Instrumen Pemantauan</p>
-                    <button onclick="switchTab('instrumen-skas3'); toggleMobileNav()" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-tasks me-2 text-indigo-400"></i>Instrumen SK@S 3</button>
-                    <button onclick="switchTab('instrumen-skas4'); toggleMobileNav()" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-check-double me-2 text-blue-400"></i>Instrumen SK@S 4</button>
-                    <button onclick="switchTab('instrumen-isppk'); toggleMobileNav()" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-clipboard-check me-2 text-teal-400"></i>Borang Cerapan ISPPK KBAT</button>
-                    <button onclick="switchTab('instrumen-pk06'); toggleMobileNav()" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-file-alt me-2 text-amber-400"></i>Borang PK06 / Kualiti</button>
+                    <button onclick="switchTab('instrumen-skas4')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-check-double me-2 text-blue-400"></i>Instrumen SK@S 4</button>
+                    <button onclick="switchTab('instrumen-isppk')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-clipboard-check me-2 text-teal-400"></i>Borang Cerapan ISPPK KBAT</button>
+                    <button onclick="switchTab('instrumen-pk06')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-file-alt me-2 text-amber-400"></i>Borang PK06 / Kualiti</button>
 
-                    <p class="px-3 py-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-amber-400">8. Analisis Pengguna</p>
-                    <button onclick="switchTab('analytics'); toggleMobileNav()" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-chart-line me-2 text-emerald-400"></i>Analisis Pengguna & Status</button>
+                    <p class="px-3 py-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-rose-400">8. Kawalan Admin</p>
+                    <button onclick="switchTab('analytics')" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"><i class="fas fa-lock me-2 text-rose-400"></i>Analisis Pengguna (Admin)</button>
                 </nav>
             </div>
             <div class="text-[10px] text-slate-400 border-t border-slate-800 pt-3">
@@ -282,10 +284,6 @@
                 </button>
 
                 <div class="px-3 py-1.5 pt-3 text-[10px] font-bold uppercase tracking-wider text-amber-400">7. Instrumen Pemantauan</div>
-                <button onclick="switchTab('instrumen-skas3')" data-tab="instrumen-skas3" class="tab-btn w-full text-left px-3 py-2 rounded-xl flex items-center space-x-3 text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
-                    <i class="fas fa-tasks text-indigo-400 w-4 text-center"></i>
-                    <span class="truncate">Instrumen SK@S 3</span>
-                </button>
                 <button onclick="switchTab('instrumen-skas4')" data-tab="instrumen-skas4" class="tab-btn w-full text-left px-3 py-2 rounded-xl flex items-center space-x-3 text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
                     <i class="fas fa-check-double text-blue-400 w-4 text-center"></i>
                     <span class="truncate">Instrumen SK@S 4</span>
@@ -299,10 +297,10 @@
                     <span class="truncate">Borang PK06 / Kualiti</span>
                 </button>
 
-                <div class="px-3 py-1.5 pt-3 text-[10px] font-bold uppercase tracking-wider text-amber-400">8. Analisis Pengguna</div>
+                <div class="px-3 py-1.5 pt-3 text-[10px] font-bold uppercase tracking-wider text-rose-400">8. Kawalan Admin</div>
                 <button onclick="switchTab('analytics')" data-tab="analytics" class="tab-btn w-full text-left px-3 py-2 rounded-xl flex items-center space-x-3 text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
-                    <i class="fas fa-chart-line text-emerald-400 w-4 text-center"></i>
-                    <span class="truncate">Analisis Pengguna & Status</span>
+                    <i class="fas fa-lock text-rose-400 w-4 text-center"></i>
+                    <span class="truncate">Analisis Pengguna (Admin)</span>
                 </button>
             </nav>
 
@@ -316,7 +314,7 @@
         </div>
     </aside>
 
-    <div class="flex-grow flex flex-col min-w-0 h-screen overflow-y-auto custom-scrollbar">
+    <div class="flex-grow flex flex-col min-w-0 h-screen overflow-y-auto custom-scrollbar relative">
         <!-- Top App Bar -->
         <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm no-print">
             <div class="px-4 sm:px-6 py-3 flex items-center justify-between">
@@ -337,11 +335,6 @@
                 </div>
 
                 <div class="flex items-center space-x-3">
-                    <button onclick="openWaModal()" class="relative p-2 text-slate-500 hover:text-emerald-600 transition bg-slate-100 hover:bg-emerald-50 rounded-xl border border-slate-200" title="Daftar Notifikasi WhatsApp">
-                        <i class="fab fa-whatsapp text-lg"></i>
-                        <span id="waIndicator" class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 border-2 border-white rounded-full animate-pulse"></span>
-                    </button>
-
                     <button onclick="openOprModal()" class="px-3 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-semibold rounded-lg text-xs flex items-center space-x-1.5 shadow transition transform active:scale-95">
                         <i class="fas fa-plus-circle"></i>
                         <span class="hidden sm:inline">Cipta OPR</span>
@@ -351,8 +344,8 @@
                         <button class="flex items-center space-x-2 p-1.5 bg-slate-100 border border-slate-200 rounded-xl hover:bg-slate-200 transition">
                             <img src="https://i.postimg.cc/MGMhpjVb/Whats-App-Image-2026-08-12-at-12-28-30-PM.jpg" alt="Avatar" class="w-7 h-7 rounded-full object-cover object-top border border-amber-500">
                             <div class="text-left hidden lg:block pr-1">
-                                <p class="text-xs font-semibold text-slate-800 leading-tight" id="activeUserName">Pn. Barizah (PPD)</p>
-                                <p class="text-[10px] text-emerald-600 font-medium leading-none" id="activeUserRole">PPD Ranau • Log Masuk</p>
+                                <p class="text-xs font-semibold text-slate-800 leading-tight" id="activeUserName">Warga PPD</p>
+                                <p class="text-[10px] text-emerald-600 font-medium leading-none" id="activeUserRole">Pengguna SPARK</p>
                             </div>
                             <i class="fas fa-chevron-down text-slate-400 text-xs"></i>
                         </button>
@@ -360,6 +353,29 @@
                 </div>
             </div>
         </header>
+
+        <!-- NOTIFIKASI PERINGATAN 35 HARI (TIDAK MENGHALANG PENGGUNA) -->
+        <div id="reminderBanner" class="hidden bg-rose-50 border-b border-rose-200 p-3 no-print">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-rose-200 text-rose-700 flex items-center justify-center flex-shrink-0 animate-pulse">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-rose-900">Peringatan Kemaskini Data Sektor</h4>
+                        <p class="text-xs text-rose-700 mt-0.5">Sudah melebihi 35 hari sejak kali terakhir anda mengemaskini status portal sektor anda.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 shrink-0">
+                    <button onclick="document.getElementById('setupProfileModal').classList.remove('hidden')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
+                        Kemaskini Sekarang
+                    </button>
+                    <button onclick="document.getElementById('reminderBanner').classList.add('hidden')" class="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold rounded-lg transition">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
             
@@ -701,60 +717,51 @@
                 </div>
             </div>
 
-            <!-- TAB: INSTRUMEN SKAS 4 (SMARTCerap PPDR Integrated Engine) -->
-            <div id="tab-instrumen-skas4" class="tab-content hidden space-y-6">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[calc(100vh-140px)]">
-                    <div class="p-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+            <!-- TAB: INSTRUMEN SKAS 4 (Linked to SKaS4 site) -->
+            <div id="tab-instrumen-skas4" class="tab-content hidden h-[calc(100vh-140px)]">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden h-full flex flex-col">
+                    <div class="p-4 bg-blue-900 text-white flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fas fa-check-double text-blue-400 text-lg"></i>
-                            <div>
-                                <h2 class="font-bold text-sm sm:text-base">Instrumen SK@S 4</h2>
-                            </div>
+                            <h2 class="font-bold text-sm sm:text-base">Instrumen SK@S 4 - PPD Ranau</h2>
                         </div>
-                        <button onclick="document.getElementById('skas4LiveIframe').requestFullscreen()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg flex items-center space-x-1.5 transition border border-slate-700">
-                            <i class="fas fa-expand"></i>
-                            <span>Skrin Penuh</span>
+                        <button onclick="toggleFullScreen('skas4Frame')" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+                            <i class="fas fa-expand"></i><span class="hidden sm:inline">Skrin Penuh</span>
                         </button>
                     </div>
-                    <iframe id="skas4LiveIframe" src="https://shellyap.github.io/SKaS4/" class="w-full flex-grow border-0" allowfullscreen></iframe>
+                    <iframe id="skas4Frame" src="https://shellyap.github.io/SKaS4/" class="w-full flex-grow border-0"></iframe>
                 </div>
             </div>
 
             <!-- TAB: INSTRUMEN CERAPAN ISPPK -->
-            <div id="tab-instrumen-isppk" class="tab-content hidden space-y-6">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[calc(100vh-140px)]">
-                    <div class="p-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+            <div id="tab-instrumen-isppk" class="tab-content hidden h-[calc(100vh-140px)]">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden h-full flex flex-col">
+                    <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fas fa-clipboard-check text-teal-400 text-lg"></i>
-                            <div>
-                                <h2 class="font-bold text-sm sm:text-base">Borang Cerapan ISPPK BPro PPD Ranau</h2>
-                            </div>
+                            <h2 class="font-bold text-sm sm:text-base">Borang Cerapan ISPPK BPro PPD Ranau</h2>
                         </div>
-                        <button onclick="document.getElementById('isppkLiveIframe').requestFullscreen()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg flex items-center space-x-1.5 transition border border-slate-700">
-                            <i class="fas fa-expand"></i>
-                            <span>Skrin Penuh</span>
+                        <button onclick="toggleFullScreen('isppkFrame')" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+                            <i class="fas fa-expand"></i><span class="hidden sm:inline">Skrin Penuh</span>
                         </button>
                     </div>
-                    <iframe id="isppkLiveIframe" src="https://shellyap.github.io/ISPPKBProSPPDRanau/" class="w-full flex-grow border-0" allowfullscreen></iframe>
+                    <iframe id="isppkFrame" src="https://shellyap.github.io/ISPPKBProSPPDRanau/" class="w-full flex-grow border-0"></iframe>
                 </div>
             </div>
-
+            
             <!-- TAB: INSTRUMEN PK06 -->
-            <div id="tab-instrumen-pk06" class="tab-content hidden space-y-6">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[calc(100vh-140px)]">
-                    <div class="p-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+            <div id="tab-instrumen-pk06" class="tab-content hidden h-[calc(100vh-140px)]">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden h-full flex flex-col">
+                    <div class="p-4 bg-amber-800 text-white flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <i class="fas fa-file-alt text-amber-400 text-lg"></i>
-                            <div>
-                                <h2 class="font-bold text-sm sm:text-base">Borang PK06 / Kualiti</h2>
-                            </div>
+                            <h2 class="font-bold text-sm sm:text-base">Borang PK06 / Kualiti - PPD Ranau</h2>
                         </div>
-                        <button onclick="document.getElementById('pk06LiveIframe').requestFullscreen()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg flex items-center space-x-1.5 transition border border-slate-700">
-                            <i class="fas fa-expand"></i>
-                            <span>Skrin Penuh</span>
+                        <button onclick="toggleFullScreen('pk06Frame')" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+                            <i class="fas fa-expand"></i><span class="hidden sm:inline">Skrin Penuh</span>
                         </button>
                     </div>
-                    <iframe id="pk06LiveIframe" src="https://shellyap.github.io/PK06/" class="w-full flex-grow border-0" allowfullscreen></iframe>
+                    <iframe id="pk06Frame" src="https://shellyap.github.io/PK06/" class="w-full flex-grow border-0"></iframe>
                 </div>
             </div>
 
@@ -789,37 +796,48 @@
                                 </tr>
                             </thead>
                             <tbody id="oprTableBody" class="divide-y divide-slate-100">
+                                <!-- OPR Data diisi oleh JS -->
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 8: ANALISIS PENGGUNA -->
+            <!-- TAB 8: ANALISIS PENGGUNA (ADMIN PANEL) -->
             <div id="tab-analytics" class="tab-content space-y-6 hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-4 border-slate-100">
                         <div>
-                            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Statistik Pelawat & Status Kemaskini Sektor</h1>
+                            <div class="inline-flex items-center space-x-2 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-semibold mb-1">
+                                <i class="fas fa-shield-alt"></i><span>Akses Eksekutif Admin</span>
+                            </div>
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pemantauan & Push Notifikasi Sektor</h1>
                         </div>
-                        <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg border font-mono">
-                            <i class="fas fa-clock text-amber-500 me-1"></i>Masa Sistem: <span id="liveClock">--:--:--</span>
-                        </span>
+                        <div class="flex items-center space-x-3 mt-3 sm:mt-0">
+                            <button onclick="generateGroupMessage()" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-xs shadow flex items-center space-x-1.5 transition">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                                <span>Salin Amaran Group WA</span>
+                            </button>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg border font-mono">
+                                <i class="fas fa-clock text-amber-500 me-1"></i><span id="liveClock">--:--:--</span>
+                            </span>
+                        </div>
                     </div>
 
                     <!-- Status Kemaskini Sektor Table -->
                     <div class="overflow-x-auto rounded-xl border border-slate-200">
-                        <div class="px-4 py-3 bg-slate-50 border-b font-bold text-xs text-slate-800">
-                            Status Kemaskini Data Mengikut Sektor PPD Ranau
+                        <div class="px-4 py-3 bg-slate-50 border-b font-bold text-xs text-slate-800 flex justify-between items-center">
+                            <span>Status Kemaskini Data Mengikut Sektor PPD Ranau</span>
+                            <span class="text-[10px] text-slate-500 font-normal">*Jadual ini memaparkan status kemaskini kitaran 35-Hari</span>
                         </div>
                         <table class="w-full text-left text-xs">
                             <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[10px]">
                                 <tr>
                                     <th class="py-2.5 px-4">Nama Pegawai</th>
-                                    <th class="py-2.5 px-4">Sektor</th>
-                                    <th class="py-2.5 px-4">Modul / Portal</th>
-                                    <th class="py-2.5 px-4">Tarikh Terakhir Kemaskini</th>
-                                    <th class="py-2.5 px-4">Status</th>
+                                    <th class="py-2.5 px-4">Sektor / Unit</th>
+                                    <th class="py-2.5 px-4">Tarikh Kemaskini</th>
+                                    <th class="py-2.5 px-4">Status Kitaran</th>
+                                    <th class="py-2.5 px-4 text-center">Tindakan Admin (Push)</th>
                                 </tr>
                             </thead>
                             <tbody id="sectorUpdateStatusTable" class="divide-y divide-slate-100">
@@ -831,6 +849,7 @@
         </main>
     </div>
 
+    <!-- DATALIST SEKOLAH -->
     <datalist id="ranauLocationsList">
         <option value="Dewan PPD Ranau"></option>
         <option value="Bilik Mesyuarat Utama PPD Ranau"></option>
@@ -1126,106 +1145,63 @@
         </div>
     </div>
 
-    <!-- WHATSAPP REGISTRATION MODAL -->
-    <div id="waModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm overflow-y-auto custom-scrollbar no-print">
-        <div class="min-h-screen px-4 text-center flex items-center justify-center py-6">
-            <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-2xl rounded-2xl border border-slate-200">
-                <div class="flex items-center justify-between pb-4 border-b border-slate-200">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-base font-extrabold text-slate-900">Pendaftaran Mandatori</h3>
-                            <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Notifikasi Kemaskini Sektor</p>
-                        </div>
-                    </div>
-                    <button type="button" id="waCloseBtnTop" onclick="closeWaModal()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-lg"></i></button>
-                </div>
-
-                <div id="waFormContainer">
-                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl mt-4 mb-4 text-xs text-emerald-800 leading-relaxed">
-                        <i class="fas fa-exclamation-triangle me-1 text-emerald-600"></i> <strong class="font-bold">Diwajibkan:</strong> Sistem akan menghantar peringatan secara automatik setiap bulan (kitaran maksimum 35 hari) untuk memastikan data sektor anda sentiasa dikemas kini. <strong>Peringatan berterusan akan dihantar jika anda gagal membuat kemas kini selepas tempoh tersebut.</strong>
-                    </div>
-                    <form id="waForm" onsubmit="initiateWhatsAppVerification(event)" class="space-y-4 text-xs">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nama Pegawai <span class="text-red-500">*</span></label>
-                            <input type="text" id="waName" required placeholder="Contoh: Pn. Barizah" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Sektor / Unit <span class="text-red-500">*</span></label>
-                            <select id="waSector" required class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
-                                <option value="">-- Pilih Sektor --</option>
-                                <option value="Sektor Pembelajaran">Sektor Pembelajaran</option>
-                                <option value="Sektor Pembangunan Murid">Sektor Pembangunan Murid</option>
-                                <option value="Sektor Pengurusan Sekolah">Sektor Pengurusan Sekolah</option>
-                                <option value="Sektor Perancangan">Sektor Perancangan</option>
-                                <option value="Sektor Pengurusan">Sektor Pengurusan</option>
-                                <option value="Sektor Pendidikan Islam">Sektor Pendidikan Islam</option>
-                                <option value="Sektor Psikologi dan Kaunseling">Sektor Psikologi dan Kaunseling</option>
-                                <option value="Unit Peperiksaan dan Penilaian">Unit Peperiksaan dan Penilaian</option>
-                                <option value="Unit Pemulihan Khas">Unit Pemulihan Khas</option>
-                                <option value="Unit Pendidikan Khas">Unit Pendidikan Khas</option>
-                                <option value="Unit Prasekolah">Unit Prasekolah</option>
-                                <option value="Unit Sumber dan Teknologi Pendidikan">Unit Sumber dan Teknologi Pendidikan (USTP)</option>
-                                <option value="Unit Kewangan">Unit Kewangan</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nombor WhatsApp <span class="text-red-500">*</span></label>
-                            <div class="flex">
-                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-300 bg-slate-50 text-slate-500 sm:text-xs">
-                                    +60
-                                </span>
-                                <input type="tel" id="waPhone" required placeholder="123456789" pattern="[0-9]{9,10}" class="flex-1 block w-full px-3 py-2 border rounded-none rounded-r-lg focus:ring-2 focus:ring-emerald-500 outline-none">
-                            </div>
-                            <p class="text-[10px] text-slate-500 mt-1">Sila masukkan nombor tanpa '-' atau '0' di hadapan.</p>
-                        </div>
-
-                        <div class="pt-4 border-t border-slate-200 flex items-center justify-end space-x-3">
-                            <button type="button" id="waCancelBtn" onclick="closeWaModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition">Batal</button>
-                            <button type="submit" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition flex items-center space-x-2">
-                                <i class="fas fa-paper-plane"></i>
-                                <span>Hantar Pengesahan</span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Verification State (Hidden by default) -->
-                <div id="waVerificationState" class="hidden py-8 text-center space-y-5">
-                    <div class="relative w-20 h-20 mx-auto">
-                        <div class="absolute inset-0 border-4 border-slate-100 rounded-full"></div>
-                        <div class="absolute inset-0 border-4 border-emerald-500 rounded-full border-t-transparent animate-spin"></div>
-                        <div class="absolute inset-0 flex items-center justify-center text-emerald-500 text-2xl">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
+    <!-- MODAL PROFIL & KEMASKINI (SETUP/RESET 35 HARI) -->
+    <div id="setupProfileModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm overflow-y-auto custom-scrollbar flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative border-t-4 border-blue-600">
+            <div class="flex justify-between items-start mb-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-lg">
+                        <i class="fas fa-user-edit"></i>
                     </div>
                     <div>
-                        <h4 class="text-lg font-bold text-slate-900">Menunggu Pengesahan...</h4>
-                        <p class="text-xs text-slate-600 mt-2 px-4 leading-relaxed">Sistem telah menghantar mesej pengesahan ke nombor <strong id="waVerifyPhone" class="text-slate-800"></strong>.</p>
-                        <div class="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl mt-4 text-xs inline-block text-left">
-                            <span class="font-bold block mb-1">Tindakan Anda:</span>
-                            1. Buka aplikasi WhatsApp anda.<br>
-                            2. Sila balas <strong>"OK"</strong> pada mesej tersebut untuk log masuk.<br>
-                            <span class="text-[10px] text-amber-600 mt-2 block italic">*Simulasi (Demo): Sistem akan mengesan balasan anda secara automatik dalam masa 5 saat.</span>
-                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900">Profil & Kemaskini Sektor</h3>
+                        <p class="text-xs text-slate-500">Tetapkan profil anda & sahkan kemaskini.</p>
                     </div>
                 </div>
-
-                <!-- Success State (Hidden by default) -->
-                <div id="waSuccessState" class="hidden py-6 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center text-3xl mx-auto mb-2">
-                        <i class="fas fa-check"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-slate-900">Pengesahan Berjaya!</h4>
-                    <p class="text-xs text-slate-600 px-4">Sistem kini akan menghantar notifikasi peringatan kemaskini berkala (kitaran 35 hari) kepada <strong id="waRegisteredPhone" class="text-slate-800"></strong>.</p>
-                    <button type="button" onclick="closeWaModal()" class="mt-4 px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition">Teruskan ke Dashboard</button>
-                </div>
+                <button onclick="document.getElementById('setupProfileModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
             </div>
+            
+            <form id="profileForm" onsubmit="saveProfileAndResetTimer(event)" class="space-y-4">
+                <div>
+                    <label class="block font-bold text-slate-700 text-xs mb-1">Nama Penuh Pegawai</label>
+                    <input type="text" id="profileName" required placeholder="Cth: Pn. Barizah" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-600 outline-none bg-slate-50">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 text-xs mb-1">Sektor / Unit</label>
+                    <select id="profileSector" required class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-600 outline-none bg-slate-50">
+                        <option value="">Pilih Sektor Anda...</option>
+                        <option value="Pengurusan Tertinggi PPD">Pengurusan Tertinggi PPD</option>
+                        <option value="Sektor Pembelajaran">Sektor Pembelajaran</option>
+                        <option value="Sektor Pembangunan Murid">Sektor Pembangunan Murid</option>
+                        <option value="Sektor Pengurusan Sekolah">Sektor Pengurusan Sekolah</option>
+                        <option value="Sektor Perancangan">Sektor Perancangan</option>
+                        <option value="Sektor Pengurusan">Sektor Pengurusan</option>
+                        <option value="Sektor Pendidikan Islam">Sektor Pendidikan Islam</option>
+                        <option value="Sektor Psikologi dan Kaunseling">Sektor Psikologi dan Kaunseling</option>
+                        <option value="Unit-Unit Khusus">Unit-Unit Khusus</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 text-xs mb-1">No. Telefon Bimbit (Cth: 0123456789)</label>
+                    <input type="text" id="profilePhone" required placeholder="Cth: 0123456789" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-600 outline-none bg-slate-50">
+                    <p class="text-[10px] text-slate-500 mt-1">Sistem akan menghantar notifikasi dan peringatan ke nombor ini.</p>
+                </div>
+                <div class="pt-4 border-t border-slate-200 flex flex-col space-y-2">
+                    <button type="submit" id="btnSubmitProfile" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Sahkan Selesai Kemaskini</span>
+                    </button>
+                    <!-- CALENDAR NUDGE -->
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tugasan:+Kemaskini+Portal+Sektor+SPARK+PPD+Ranau&details=Peringatan+bulanan+mandatori+untuk+mengemaskini+data+dan+pautan+sektor+di+dashboard+utama+SPARK.&recur=RRULE:FREQ=MONTHLY" target="_blank" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition flex items-center justify-center space-x-2">
+                        <i class="far fa-calendar-alt text-amber-600 text-sm"></i>
+                        <span>Set Peringatan Telefon Bulanan (Auto)</span>
+                    </a>
+                </div>
+            </form>
         </div>
     </div>
 
+    <!-- LOGIK JAVASCRIPT UTAMA -->
     <script>
         const sectorsData = {
             'pso': {
@@ -1984,67 +1960,6 @@
         let activeChartInstance = null;
         let kpiChartInstance = null;
 
-        // SMARTCerap Application Logic Data
-        const pdpcData = [
-            {
-                id: "4.1.1", weightage: 10,
-                aspectTitle: "ASPEK 4.1: GURU SEBAGAI PERANCANG",
-                fokus: "RPH berfungsi sebagai kerangka pedagogi dan navigasi pengajaran.",
-                subTitle: "4.1.1 GURU MERANCANG PELAKSANAAN PDPC",
-                items: [
-                    { id: "a", label: "a. Menyediakan RPH", desc: "Mengandungi objektif diukur & aktiviti sesuai.", mainDesc: "Penetapan hala tuju pembelajaran berserta pembezaan aras Kriteria Kejayaan (KK).", isu: "Guru menggunakan RPH tahun lepas tanpa mengambil kira tahap murid tahun ini.", intervensi: "Bimbing guru menggunakan pendekatan Backward Design.", evidens: "✔ Aras Rendah: Menyatakan dengan bimbingan.\n✔ Aras Tinggi: Menghuraikan secara logik.", matriks: ["mengikut pelbagai aras keupayaan murid", "mengikut peruntukan masa yang ditetapkan", "dengan mematuhi arahan berkuat kuasa"] }
-                ]
-            },
-            {
-                id: "4.2.1", weightage: 10,
-                aspectTitle: "ASPEK 4.2: GURU SEBAGAI PENGAWAL",
-                fokus: "Kawalan proses pembelajaran untuk memastikan kelancaran PdPc secara efisien.",
-                subTitle: "4.2.1 GURU MENGAWAL PROSES PEMBELAJARAN",
-                items: [
-                    { id: "a", label: "a. Mengelola isi pelajaran/skop", desc: "Skop yang dirancang.", mainDesc: "Penyampaian maklumat bersesuaian dengan tahap kapasiti murid.", isu: "Guru mengajar terlalu meleret sehingga tersasar objektif.", intervensi: "Fokus kepada Kriteria Kejayaan sebagai panduan/had.", evidens: "✔ Guru menyemak KK di papan putih.", matriks: ["dengan menepati objektif pelajaran", "mengikut pelbagai aras keupayaan murid", "dari semasa ke semasa"] }
-                ]
-            },
-            {
-                id: "4.3.1", weightage: 15,
-                aspectTitle: "ASPEK 4.3: GURU SEBAGAI PEMBIMBING",
-                fokus: "Guru menjadi pemudah cara dengan memberi panduan.",
-                subTitle: "4.3.1 GURU MEMBIMBING MURID SECARA PROFESIONAL",
-                items: [
-                    { id: "a", label: "a. Tunjuk ajar isi pelajaran", desc: "Menerangkan konsep / fakta.", mainDesc: "Panduan pemahaman konsep secara terarah dan jelas.", isu: "Penerangan terlalu mendatar.", intervensi: "Gunakan model pementoran I Do, We Do, You Do.", evidens: "✔ Menggunakan analogi yang senang difahami murid.", matriks: ["mengikut keperluan/pelbagai aras keupayaan murid", "dengan betul dan tepat", "secara berhemah", "bersungguh-sungguh"] }
-                ]
-            },
-            {
-                id: "4.4.1", weightage: 25,
-                aspectTitle: "ASPEK 4.4: GURU SEBAGAI PENDORONG (MINDA)",
-                fokus: "Merangsang pemikiran aras tinggi dan keterlibatan murid.",
-                subTitle: "4.4.1 MENDORONG MINDA MURID",
-                items: [
-                    { id: "a", label: "a. Merangsang murid berkomunikasi", desc: "Galakan bercakap/berhujah.", mainDesc: "Guru memberi pendorong agar murid berani mengeluarkan isi hati.", isu: "Murid takut memberi pendapat.", intervensi: "Gunakan Sentence Starters di papan putih.", evidens: "✔ Murid memulakan ayat pembentangan dengan yakin.", matriks: ["berdasarkan objektif pelajaran", "mengikut pelbagai aras keupayaan murid", "dari semasa ke semasa"] }
-                ]
-            },
-            {
-                id: "4.5.1", weightage: 10,
-                aspectTitle: "ASPEK 4.5: GURU SEBAGAI PENILAI",
-                fokus: "Pengukuran formatif dan maklum balas berterusan.",
-                subTitle: "4.5.1 GURU MELAKSANAKAN PENILAIAN",
-                items: [
-                    { id: "a", label: "a. Menggunakan pelbagai kaedah", desc: "Lisan, Pemerhatian, Penulisan.", mainDesc: "Pentaksiran PBD selari dengan RPH.", isu: "Guru tidak mempunyai borang catatan PBD yang aktif.", intervensi: "Gunakan borang senarai semak/transit secara terus.", evidens: "✔ Murid diuji dengan kuiz Plickers/Whiteboard Mini.", matriks: ["berdasarkan objektif pelajaran", "mengikut arahan pelaksanaan pentaksiran", "secara menyeluruh kepada semua murid"] }
-                ]
-            },
-            {
-                id: "4.6.1", weightage: 20,
-                aspectTitle: "ASPEK 4.6: MURID PEMBELAJAR AKTIF",
-                fokus: "Murid menjadi subjek utama yang menggerakkan aktiviti.",
-                subTitle: "4.6.1 MURID MELIBATKAN DIRI SECARA AKTIF",
-                items: [
-                    { id: "a", label: "a. Memberi Respons", desc: "Fokus respons & isyarat.", mainDesc: "Tindak balas murid semasa disoal guru.", isu: "Hanya segelintir murid yang sama mengangkat tangan.", intervensi: "Gunakan kaedah Choral Response.", evidens: "✔ Majoriti murid mengangkat ibu jari bersetuju.", matriks: ["selaras dengan objektif pelajaran", "dengan yakin", "secara berhemah"], isPercentageType: true }
-                ]
-            }
-        ];
-
-        let smartCerapActiveAspect = "4.1.1";
-        let smartCerapScores = {};
-
         window.onload = function() {
             renderQuickPortals();
             renderOprTable();
@@ -2052,17 +1967,115 @@
             initLiveClock();
             setTodayDateInPicker();
             initKpiChart();
-            initSmartCerapEngine();
-            
-            // Check if WhatsApp notification is already registered
-            if (!localStorage.getItem('waRegistered_SPARK')) {
-                setTimeout(() => openWaModal(true), 1000); // Auto-open mandatory modal after 1s
-            } else {
-                // Remove the pulse indicator if already registered
-                const indicator = document.getElementById('waIndicator');
-                if (indicator) indicator.remove();
-            }
+            checkReminderStatus(); // Fungsi ini telah dikemaskini untuk auto pop-up
         };
+
+        function checkReminderStatus() {
+            const storedName = localStorage.getItem('spark_userName');
+            const storedSector = localStorage.getItem('spark_userSector');
+            const storedPhone = localStorage.getItem('spark_userPhone');
+            const lastUpdate = localStorage.getItem('spark_lastUpdate');
+            
+            // Kemaskini Profil UI jika wujud dalam memori
+            if (storedName) {
+                document.getElementById('activeUserName').innerText = storedName;
+                document.getElementById('activeUserRole').innerText = storedSector || "Pengguna SPARK";
+                
+                // Isi semula borang
+                document.getElementById('profileName').value = storedName;
+                if(storedSector) document.getElementById('profileSector').value = storedSector;
+                if(storedPhone) document.getElementById('profilePhone').value = storedPhone;
+            }
+
+            const reminderBanner = document.getElementById('reminderBanner');
+            const setupModal = document.getElementById('setupProfileModal');
+
+            if (lastUpdate) {
+                const now = new Date().getTime();
+                const days35InMillis = 35 * 24 * 60 * 60 * 1000;
+                
+                // Jika melebihi 35 hari, tunjukkan banner peringatan merah
+                if ((now - parseInt(lastUpdate)) > days35InMillis) {
+                    if (reminderBanner) reminderBanner.classList.remove('hidden');
+                }
+            } else {
+                // PENGGUNA KALI PERTAMA: Buka Pop-up Borang secara automatik!
+                if (setupModal) {
+                    setupModal.classList.remove('hidden');
+                    
+                    const modalTitle = setupModal.querySelector('h3');
+                    const modalDesc = setupModal.querySelector('p');
+                    if (modalTitle) modalTitle.innerText = "Selamat Datang ke SPARK PPD Ranau!";
+                    if (modalDesc) modalDesc.innerText = "Sila lengkapkan pendaftaran profil untuk menggunakan sistem SPARK. Data ini akan disimpan dalam pangkalan data pusat.";
+                }
+            }
+        }
+
+        async function saveProfileAndResetTimer(e) {
+            e.preventDefault();
+            const btnSubmit = document.getElementById('btnSubmitProfile');
+            const name = document.getElementById('profileName').value;
+            const sector = document.getElementById('profileSector').value;
+            const phone = document.getElementById('profilePhone').value;
+            
+            // Simpan ke memori pelayar web (Local Storage)
+            localStorage.setItem('spark_userName', name);
+            localStorage.setItem('spark_userSector', sector);
+            localStorage.setItem('spark_userPhone', phone);
+            localStorage.setItem('spark_lastUpdate', new Date().getTime().toString());
+            
+            // Kemaskini Header UI
+            document.getElementById('activeUserName').innerText = name;
+            document.getElementById('activeUserRole').innerText = sector;
+
+            // UBAH BUTANG KEPADA LOADING
+            btnSubmit.innerHTML = `<i class="fas fa-spinner fa-spin"></i><span>Menyimpan Data...</span>`;
+            btnSubmit.disabled = true;
+
+            // HANTAR DATA KE GOOGLE APPS SCRIPT (BACKEND)
+            try {
+                if (GAS_WEBAPP_URL !== "TAMPAL_URL_APPS_SCRIPT_ANDA_DI_SINI") {
+                    await fetch(GAS_WEBAPP_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Penting untuk mengelakkan CORS error dari Google
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            sector: sector,
+                            phone: phone
+                        })
+                    });
+                }
+                
+                // Tutup Modal & Banner selepas berjaya hantar
+                document.getElementById('setupProfileModal').classList.add('hidden');
+                const banner = document.getElementById('reminderBanner');
+                if(banner) banner.classList.add('hidden');
+                
+                alert(`Pendaftaran Berjaya! Profil ${name} telah direkodkan ke dalam Pangkalan Data SPARK.`);
+            } catch (error) {
+                alert("Ralat semasa menyambung ke server. Walau bagaimanapun, data anda telah disimpan secara tempatan.");
+                document.getElementById('setupProfileModal').classList.add('hidden');
+            } finally {
+                // Kembalikan butang ke asal
+                btnSubmit.innerHTML = `<i class="fas fa-check-circle"></i><span>Sahkan Selesai Kemaskini</span>`;
+                btnSubmit.disabled = false;
+            }
+        }
+
+        function toggleFullScreen(frameId) {
+            const frame = document.getElementById(frameId);
+            if (!frame) return;
+            if (frame.requestFullscreen) {
+                frame.requestFullscreen();
+            } else if (frame.webkitRequestFullscreen) {
+                frame.webkitRequestFullscreen();
+            } else if (frame.msRequestFullscreen) {
+                frame.msRequestFullscreen();
+            }
+        }
 
         function setTodayDateInPicker() {
             const today = new Date().toISOString().split('T')[0];
@@ -2097,6 +2110,15 @@
         }
 
         function switchTab(tabId) {
+            // VERIFIKASI ADMIN UNTUK TAB 8
+            if (tabId === 'analytics') {
+                const pin = prompt("KAWALAN KESELAMATAN ADMIN\nSila masukkan PIN untuk mengakses panel ini (Contoh PIN: 1234):");
+                if (pin !== "1234") { 
+                    alert("Akses Ditolak. PIN yang dimasukkan tidak tepat.");
+                    return; 
+                }
+            }
+
             document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
             
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -2136,13 +2158,9 @@
             document.getElementById('sectorHead').innerText = data.head;
             document.getElementById('sectorIcon').innerHTML = data.icon;
 
-            // Render Dynamic Sector Demographic & Analysis Card
             const extraPanel = document.getElementById('sectorExtraStats');
-            if (extraPanel) {
-                extraPanel.innerHTML = data.extraStats || '';
-            }
+            if (extraPanel) extraPanel.innerHTML = data.extraStats || '';
 
-            // Portal Links Grid
             const linksGrid = document.getElementById('sectorLinksGrid');
             linksGrid.innerHTML = '';
             if (data.links && data.links.length) {
@@ -2167,10 +2185,8 @@
                 linksGrid.innerHTML = `<p class="text-xs text-slate-400 italic">Tiada pautan sistem khas didaftarkan.</p>`;
             }
 
-            // Sector Chart
             renderSectorChart(data);
 
-            // Sector OPR List
             const oprContainer = document.getElementById('sectorOprList');
             oprContainer.innerHTML = '';
             const matchingOprs = oprList.filter(o => o.sector.toLowerCase().includes(data.title.toLowerCase()) || data.title.toLowerCase().includes(o.sector.toLowerCase()));
@@ -2283,40 +2299,79 @@
             });
         }
 
-        function handleOprFilesSelect(event) {
-            const files = Array.from(event.target.files).slice(0, 2);
-            if (!files.length) return;
+        function renderUpdateStatusTable() {
+            const tbody = document.getElementById('sectorUpdateStatusTable');
+            if (!tbody) return;
+            tbody.innerHTML = '';
 
-            document.getElementById('oprImg1').value = '';
-            document.getElementById('oprImg2').value = '';
-            
-            const previewContainer = document.getElementById('oprImagePreviews');
-            if (previewContainer) previewContainer.innerHTML = '';
+            const statusData = [
+                { name: 'Encik Vincent Sabin', sector: 'Sektor Pembelajaran', date: '10 Ogos 2026', status: 'UP TO DATE', phone: '601123456789' },
+                { name: 'Encik Sandy Kariki', sector: 'Sektor Pembangunan Murid', date: '08 Ogos 2026', status: 'UP TO DATE', phone: '601123456789' },
+                { name: 'Encik Jenuil Makinda', sector: 'Sektor Pengurusan Sekolah', date: '01 Ogos 2026', status: 'UP TO DATE', phone: '601123456789' },
+                { name: 'Encik Junaidi Bin Yunus', sector: 'Sektor Perancangan', date: '12 Ogos 2026', status: 'UP TO DATE', phone: '601123456789' },
+                { name: 'Puan Prescilia Deukin', sector: 'Sektor Pengurusan', date: '01 Julai 2026', status: 'OVERDUE', phone: '601123456789' },
+                { name: 'Encik Elicxmen Manjilim', sector: 'Sektor Psikologi dan Kaunseling', date: '15 Mei 2026', status: 'OVERDUE', phone: '601123456789' },
+                { name: 'Pegawai USTP', sector: 'Unit Sumber & Teknologi', date: '10 Jun 2026', status: 'OVERDUE', phone: '601123456789' }
+            ];
 
-            files.forEach((file, idx) => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const dataUrl = e.target.result;
-                    const imgInput = document.getElementById(`oprImg${idx + 1}`);
-                    if (imgInput) imgInput.value = dataUrl;
+            window.adminStatusData = statusData;
 
-                    if (previewContainer) {
-                        const thumb = document.createElement('div');
-                        thumb.className = 'relative w-16 h-16 rounded-lg overflow-hidden border border-slate-300 bg-slate-100 shadow-sm flex-shrink-0';
-                        thumb.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover"><span class="absolute top-0.5 right-0.5 bg-slate-900/80 text-white text-[8px] font-bold px-1 rounded">Foto ${idx+1}</span>`;
-                        previewContainer.appendChild(thumb);
-                    }
-                };
-                reader.readAsDataURL(file);
+            statusData.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 border-b border-slate-100 transition';
+                const isUp = row.status === 'UP TO DATE';
+                
+                let actionButton = '';
+                if (!isUp) {
+                    const waMessage = encodeURIComponent(`*PERINGATAN SISTEM SPARK PPD RANAU*\n\nSalam sejahtera ${row.name},\nRekod sistem mendapati pangkalan data untuk *${row.sector}* belum dikemaskini melebihi 35 hari (Kali terakhir: ${row.date}).\n\nMohon kerjasama tuan/puan untuk melengkapkan kemaskini di dashboard SPARK dengan segera. Terima kasih.`);
+                    actionButton = `<a href="https://wa.me/${row.phone}?text=${waMessage}" target="_blank" class="px-3 py-1 bg-green-50 text-green-700 hover:bg-green-600 hover:text-white border border-green-200 rounded-lg text-[10px] font-bold flex items-center justify-center transition shadow-sm"><i class="fab fa-whatsapp text-sm me-1.5"></i> Push Notifikasi</a>`;
+                } else {
+                    actionButton = `<span class="text-[10px] text-slate-400 italic bg-slate-100 px-3 py-1 rounded-lg block text-center">Selesai Kemaskini</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-900">${row.name}</td>
+                    <td class="py-3 px-4 text-slate-600">${row.sector}</td>
+                    <td class="py-3 px-4 font-mono text-slate-500">${row.date}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${isUp ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800 border border-rose-200 animate-pulse'}">
+                            ${row.status}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4">
+                        ${actionButton}
+                    </td>
+                `;
+                tbody.appendChild(tr);
             });
         }
 
-        function openOprModal() {
-            document.getElementById('oprModal').classList.remove('hidden');
-        }
+        function generateGroupMessage() {
+            if (!window.adminStatusData) return;
+            
+            const overdueList = window.adminStatusData.filter(row => row.status === 'OVERDUE');
+            
+            if (overdueList.length === 0) {
+                alert("Tahniah! Tiada pegawai yang lewat mengemaskini data pada kitaran ini.");
+                return;
+            }
 
-        function closeOprModal() {
-            document.getElementById('oprModal').classList.add('hidden');
+            let msg = `*[PERINGATAN SPARK PPD RANAU]*\n\nSalam hormat. Pemantauan sistem mendapati sektor/unit berikut belum melakukan kemaskini data di dashboard utama melebihi 35 hari:\n\n`;
+            
+            overdueList.forEach((row, index) => {
+                msg += `${index + 1}. *${row.sector}* (C/O: ${row.name})\n`;
+            });
+
+            msg += `\nMohon kerjasama ketua sektor/pegawai yang terlibat untuk membuat semakan dan pengesahan di portal segera. Terima kasih.\n\n_Mesej janaan automatik sistem_`;
+
+            const tempInput = document.createElement("textarea");
+            tempInput.value = msg;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            alert("Mesej amaran berkelompok telah berjaya disalin (copied)!\n\nSila buka aplikasi WhatsApp Web dan 'Paste' mesej tersebut ke dalam Group PPD Ranau.");
         }
 
         function saveOpr(e) {
@@ -2362,6 +2417,14 @@
             closeOprModal();
             renderOprTable();
             openOprViewModal(newId);
+        }
+
+        function openOprModal() {
+            document.getElementById('oprModal').classList.remove('hidden');
+        }
+
+        function closeOprModal() {
+            document.getElementById('oprModal').classList.add('hidden');
         }
 
         function renderOprTable() {
@@ -2428,181 +2491,6 @@
 
         function closeOprViewModal() {
             document.getElementById('oprViewModal').classList.add('hidden');
-        }
-
-        // --- WhatsApp Registration Logic ---
-        function openWaModal(isMandatory = false) {
-            document.getElementById('waModal').classList.remove('hidden');
-            document.getElementById('waFormContainer').classList.remove('hidden');
-            document.getElementById('waVerificationState').classList.add('hidden');
-            document.getElementById('waSuccessState').classList.add('hidden');
-            document.getElementById('waForm').reset();
-            
-            // Handle mandatory state (hide close buttons)
-            if (isMandatory === true) {
-                document.getElementById('waCloseBtnTop').classList.add('hidden');
-                document.getElementById('waCancelBtn').classList.add('hidden');
-            } else {
-                document.getElementById('waCloseBtnTop').classList.remove('hidden');
-                document.getElementById('waCancelBtn').classList.remove('hidden');
-            }
-        }
-
-        function closeWaModal() {
-            document.getElementById('waModal').classList.add('hidden');
-        }
-
-        function initiateWhatsAppVerification(e) {
-            e.preventDefault();
-            const phone = document.getElementById('waPhone').value;
-            const fullPhone = "+60" + phone;
-            
-            // Hide form, show verification loading state
-            document.getElementById('waFormContainer').classList.add('hidden');
-            document.getElementById('waVerificationState').classList.remove('hidden');
-            document.getElementById('waVerifyPhone').innerText = fullPhone;
-            
-            // SIMULATION ONLY: Fake a backend delay waiting for a WhatsApp webhook reply
-            // In a real app, you would poll a database or listen for a websocket event here.
-            setTimeout(() => {
-                completeWhatsAppRegistration(fullPhone);
-            }, 5000); // Wait 5 seconds then assume they replied "OK"
-        }
-
-        function completeWhatsAppRegistration(fullPhone) {
-            // Save registration status to browser storage
-            localStorage.setItem('waRegistered_SPARK', 'true');
-            
-            // Hide verification state, show success state
-            document.getElementById('waVerificationState').classList.add('hidden');
-            document.getElementById('waSuccessState').classList.remove('hidden');
-            document.getElementById('waRegisteredPhone').innerText = fullPhone;
-            
-            // Remove the notification pulse indicator in the header
-            const indicator = document.getElementById('waIndicator');
-            if (indicator) {
-                indicator.remove();
-            }
-        }
-
-        function renderUpdateStatusTable() {
-            const tbody = document.getElementById('sectorUpdateStatusTable');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-
-            const statusData = [
-                { name: 'Encik Vincent Sabin @ William', sector: 'Sektor Pembelajaran', module: 'PBD & Kurikulum', date: '12 Ogos 2026', status: 'UP TO DATE' },
-                { name: 'Encik Sandy Kariki @ Gerald', sector: 'Sektor Pembangunan Murid', module: 'SSDM & Kokum', date: '11 Ogos 2026', status: 'UP TO DATE' },
-                { name: 'Encik Jenuil Makinda @ Boginda', sector: 'Sektor Pengurusan Sekolah', module: 'e-Operasi & Penempatan', date: '10 Ogos 2026', status: 'UP TO DATE' },
-                { name: 'Encik Junaidi Bin Yunus', sector: 'Sektor Perancangan', module: 'PSO & DTP-Care', date: '12 Ogos 2026', status: 'UP TO DATE' },
-                { name: 'Puan Prescilia binti Deukin', sector: 'Sektor Pengurusan', module: 'HRMIS & Kewangan', date: '09 Ogos 2026', status: 'UP TO DATE' },
-                { name: 'Encik Elicxmen Manjilim', sector: 'Sektor Psikologi dan Kaunseling', module: 'e-Bimbingan & Demografi', date: '12 Ogos 2026', status: 'UP TO DATE' },
-                { name: 'Pegawai USTP', sector: 'Unit Sumber & Teknologi', module: 'DELIMa & IQ-NILAM', date: '08 Ogos 2026', status: 'OVERDUE' }
-            ];
-
-            statusData.forEach(row => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50 border-b border-slate-100';
-                const isUp = row.status === 'UP TO DATE';
-                tr.innerHTML = `
-                    <td class="py-2.5 px-4 font-semibold text-slate-900">${row.name}</td>
-                    <td class="py-2.5 px-4 text-slate-600">${row.sector}</td>
-                    <td class="py-2.5 px-4 text-slate-600">${row.module}</td>
-                    <td class="py-2.5 px-4 font-mono text-slate-500">${row.date}</td>
-                    <td class="py-2.5 px-4">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isUp ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                            ${row.status}
-                        </span>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function initSmartCerapEngine() {
-            const menuContainer = document.getElementById('smartCerapMenu');
-            if (!menuContainer) return;
-
-            menuContainer.innerHTML = pdpcData.map(asp => `
-                <button onclick="switchSmartCerapAspect('${asp.id}')" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition ${asp.id === smartCerapActiveAspect ? 'bg-green-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-                    <span>${asp.id} - ${asp.aspectTitle.replace('ASPEK ', '')}</span>
-                    <i class="fas fa-chevron-right text-[10px] opacity-70"></i>
-                </button>
-            `).join('');
-
-            renderSmartCerapAspect();
-        }
-
-        function switchSmartCerapAspect(aspId) {
-            smartCerapActiveAspect = aspId;
-            initSmartCerapEngine();
-        }
-
-        function renderSmartCerapAspect() {
-            const mainContainer = document.getElementById('smartCerapMainContent');
-            if (!mainContainer) return;
-
-            const asp = pdpcData.find(a => a.id === smartCerapActiveAspect) || pdpcData[0];
-
-            mainContainer.innerHTML = `
-                <div class="space-y-4">
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                        <div class="flex items-center space-x-2 text-green-800 font-extrabold text-sm border-b pb-2">
-                            <i class="fas fa-book-reader"></i>
-                            <span>${asp.aspectTitle}</span>
-                        </div>
-                        <p class="text-xs text-slate-600 mt-2"><strong>Fokus Pedagogi:</strong> ${asp.fokus}</p>
-                    </div>
-
-                    ${asp.items.map(item => `
-                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3 text-xs">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2">
-                                <h4 class="font-bold text-slate-900 text-sm">${item.label}</h4>
-                                <select onchange="smartCerapScores['${asp.id}-${item.id}']=this.value; updateSmartCerapSummary();" class="px-3 py-1 bg-slate-50 border rounded-lg font-bold text-blue-700 outline-none">
-                                    <option value="">-- Pilih Skor (0-4) --</option>
-                                    <option value="4">Skor 4 (Cemerlang)</option>
-                                    <option value="3">Skor 3 (Baik)</option>
-                                    <option value="2">Skor 2 (Sederhana)</option>
-                                    <option value="1">Skor 1 (Lemah)</option>
-                                    <option value="0">Skor 0 (Tiada)</option>
-                                </select>
-                            </div>
-                            <p class="text-slate-700 font-semibold">${item.mainDesc}</p>
-                            <div class="p-3 bg-red-50 border border-red-100 rounded-lg text-red-900">
-                                <strong>Isu Lazim:</strong> ${item.isu}
-                            </div>
-                            <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg text-blue-900">
-                                <strong>Intervensi SISC+ / MLT:</strong> ${item.intervensi}
-                            </div>
-                            <div class="p-3 bg-slate-50 border rounded-lg text-slate-600">
-                                <strong>Contoh Evidens:</strong>
-                                <p class="whitespace-pre-line mt-1">${item.evidens}</p>
-                            </div>
-                        </div>
-                    `).join('')}
-
-                    <div class="bg-slate-900 text-white p-4 rounded-xl border border-slate-800 space-y-2">
-                        <h4 class="font-bold text-sm text-amber-400">Rumusan Skor Standard 4</h4>
-                        <p class="text-xs text-slate-300">Skor terkumpul daripada aspek yang dinilai.</p>
-                        <div class="text-xl font-black text-emerald-400" id="smartCerapScoreSummary">Sila Lengkapkan Penilaian</div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function updateSmartCerapSummary() {
-            const summaryEl = document.getElementById('smartCerapScoreSummary');
-            if (!summaryEl) return;
-            const keys = Object.keys(smartCerapScores);
-            if (!keys.length) return;
-            let sum = 0;
-            keys.forEach(k => { sum += parseInt(smartCerapScores[k] || 0); });
-            const avg = ((sum / (keys.length * 4)) * 100).toFixed(1);
-            summaryEl.innerText = `Skor Terkumpul: ${avg}% (${avg >= 85 ? 'CEMERLANG' : avg >= 70 ? 'BAIK' : 'PERLU MENTORING'})`;
-        }
-
-        function downloadPdfFromApp(type) {
-            window.print();
         }
 
         function initLiveClock() {
