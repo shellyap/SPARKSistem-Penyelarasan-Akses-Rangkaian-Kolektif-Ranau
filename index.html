@@ -1182,9 +1182,14 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 text-xs mb-1">No. Telefon Bimbit (Cth: 0123456789)</label>
-                    <input type="text" id="profilePhone" required placeholder="Cth: 0123456789" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-600 outline-none bg-slate-50">
-                    <p class="text-[10px] text-slate-500 mt-1">Sistem akan menghantar notifikasi dan peringatan ke nombor ini.</p>
+                    <label class="block font-bold text-slate-700 text-xs mb-1">No. Telefon Bimbit (WhatsApp)</label>
+                    <div class="flex shadow-sm">
+                        <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-300 bg-slate-200 text-slate-700 sm:text-sm font-bold">
+                            +60
+                        </span>
+                        <input type="text" id="profilePhone" required placeholder="123456789" class="flex-1 min-w-0 block w-full px-3 py-2 text-sm border border-slate-300 rounded-none rounded-r-lg focus:ring-2 focus:ring-blue-600 outline-none bg-slate-50">
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-1">Abaikan nombor '0' di hadapan. Nombor ini akan menerima notifikasi sistem.</p>
                 </div>
                 <div class="pt-4 border-t border-slate-200 flex flex-col space-y-2">
                     <button type="submit" id="btnSubmitProfile" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2">
@@ -1967,7 +1972,7 @@
             initLiveClock();
             setTodayDateInPicker();
             initKpiChart();
-            checkReminderStatus(); // Fungsi ini telah dikemaskini untuk auto pop-up
+            checkReminderStatus();
         };
 
         function checkReminderStatus() {
@@ -1984,7 +1989,11 @@
                 // Isi semula borang
                 document.getElementById('profileName').value = storedName;
                 if(storedSector) document.getElementById('profileSector').value = storedSector;
-                if(storedPhone) document.getElementById('profilePhone').value = storedPhone;
+                if(storedPhone) {
+                    let displayPhone = storedPhone.replace(/\D/g, '');
+                    if(displayPhone.startsWith('60')) displayPhone = displayPhone.substring(2);
+                    document.getElementById('profilePhone').value = displayPhone;
+                }
             }
 
             const reminderBanner = document.getElementById('reminderBanner');
@@ -2016,7 +2025,11 @@
             const btnSubmit = document.getElementById('btnSubmitProfile');
             const name = document.getElementById('profileName').value;
             const sector = document.getElementById('profileSector').value;
-            const phone = document.getElementById('profilePhone').value;
+            
+            // Format Automatik +60 (Gabungkan depan dan hilangkan '0' jika pengguna silap taip)
+            let rawPhone = document.getElementById('profilePhone').value.replace(/\D/g, '');
+            if (rawPhone.startsWith('0')) rawPhone = rawPhone.substring(1);
+            const phone = "60" + rawPhone;
             
             // Simpan ke memori pelayar web (Local Storage)
             localStorage.setItem('spark_userName', name);
